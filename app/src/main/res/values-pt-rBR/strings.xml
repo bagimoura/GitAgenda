@@ -5,4 +5,7 @@
     <string name="modo_dia">Dia</string>
     <string name="adicionar_atividade">Adicionar Atividade</string>
     <string name="erro_abrir_link">Erro ao abrir o link</string>
+    <string name="btn_excluir">Excluir</string>
+    <string name="msg_confirmar_exclusao">Tem certeza que deseja excluir?</string>
+    <string name="msg_excluido_sucesso">Excluido com sucesso</string>
 </resources>
