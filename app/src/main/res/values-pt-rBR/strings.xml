@@ -4,4 +4,5 @@
     <string name="modo_semana">Semana</string>
     <string name="modo_dia">Dia</string>
     <string name="adicionar_atividade">Adicionar Atividade</string>
+    <string name="erro_abrir_link">Erro ao abrir o link</string>
 </resources>

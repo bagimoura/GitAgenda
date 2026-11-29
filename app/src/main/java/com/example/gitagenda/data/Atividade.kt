@@ -3,6 +3,7 @@ package com.example.gitagenda.data
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.example.gitagenda.model.Categoria
+import java.io.Serializable
 
 //o que cada atividade criada no calendário requer
 @Entity(tableName = "atividade")
@@ -16,4 +17,4 @@ data class Atividade(
     val repositorioId: Int? = null,   //vínculo com a tabela repositorio
     val sprintId: Int? = null,        //vínculo com a sprint
     val concluida: Boolean = false
-)
+): Serializable

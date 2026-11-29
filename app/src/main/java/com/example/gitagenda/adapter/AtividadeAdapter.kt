@@ -27,7 +27,7 @@ class AtividadeAdapter(
     inner class ViewHolder(val binding: ItemAtividadeBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(atividade: Atividade) {
             binding.imgAtividade.setImageResource(atividade.categoria.img)
-            binding.txtTituloAtividade.text = atividade.titulo
+            binding.txtAtividadeTitulo.text = atividade.titulo
             binding.txtDataAtividade.text = atividade.data
             binding.root.setOnClickListener { onClick(atividade) }
         }
