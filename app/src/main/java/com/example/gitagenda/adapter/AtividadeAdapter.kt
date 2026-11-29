@@ -1,4 +1,35 @@
 package com.example.gitagenda.adapter
 
-class AtividadeAdapter {
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import com.example.gitagenda.data.Atividade
+import com.example.gitagenda.databinding.ItemAtividadeBinding
+
+class AtividadeAdapter(
+    private val atividades: List<Atividade>,
+    private val onClick: (Atividade) -> Unit
+) : RecyclerView.Adapter<AtividadeAdapter.ViewHolder>() {
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val binding = ItemAtividadeBinding.inflate(
+            LayoutInflater.from(parent.context), parent, false
+        )
+        return ViewHolder(binding)
+    }
+
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        holder.bind(atividades[position])
+    }
+
+    override fun getItemCount(): Int = atividades.size
+
+    inner class ViewHolder(val binding: ItemAtividadeBinding) : RecyclerView.ViewHolder(binding.root) {
+        fun bind(atividade: Atividade) {
+            binding.imgAtividade.setImageResource(atividade.categoria.img)
+            binding.txtTituloAtividade.text = atividade.titulo
+            binding.txtDataAtividade.text = atividade.data
+            binding.root.setOnClickListener { onClick(atividade) }
+        }
+    }
 }
