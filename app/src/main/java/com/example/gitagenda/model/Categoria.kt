@@ -1,9 +1,10 @@
 package com.example.gitagenda.model
 
 //cria as categorias de atividades padrão da agenda
-enum class Categoria(val rotulo: String) {
-    TRABALHO("Trabalho"),
-    ESTUDO("Estudo"),
-    PESSOAL("Pessoal"),
-    DEV("Dev")
+import com.example.gitagenda.R
+enum class Categoria(val rotulo: String, val img: Int ) {
+    TRABALHO("Trabalho",R.drawable.trabalho),
+    ESTUDO("Estudo",R.drawable.estudo),
+    PESSOAL("Pessoal",R.drawable.pessoal),
+    DEV("Dev",R.drawable.dev)
 }
