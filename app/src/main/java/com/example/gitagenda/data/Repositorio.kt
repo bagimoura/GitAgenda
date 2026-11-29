@@ -10,6 +10,6 @@ data class Repositorio(
     val id: Int = 0,
     val nomeRepositorio: String,
     val urlGithub: String,
-    val ultimoCommitFeito: String,
+    val readMe: String,
 
 ): Serializable
