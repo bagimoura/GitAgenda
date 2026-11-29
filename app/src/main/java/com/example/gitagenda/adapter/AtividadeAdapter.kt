@@ -7,7 +7,7 @@ import com.example.gitagenda.data.Atividade
 import com.example.gitagenda.databinding.ItemAtividadeBinding
 
 class AtividadeAdapter(
-    private val atividades: List<Atividade>,
+    private var atividades: List<Atividade>,
     private val onClick: (Atividade) -> Unit
 ) : RecyclerView.Adapter<AtividadeAdapter.ViewHolder>() {
 
@@ -31,5 +31,10 @@ class AtividadeAdapter(
             binding.txtDataAtividade.text = atividade.data
             binding.root.setOnClickListener { onClick(atividade) }
         }
+    }
+
+    fun atualizarLista(novaLista: List<Atividade>) {
+        atividades = novaLista
+        notifyDataSetChanged()
     }
 }
