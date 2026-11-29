@@ -11,6 +11,5 @@ data class Repositorio(
     val nomeRepositorio: String,
     val urlGithub: String,
     val ultimoCommitFeito: String,
-    val tituloDaTarefa: String
 
 ): Serializable

@@ -8,7 +8,7 @@ import androidx.room.Room
 @Database(entities = [Repositorio::class, Atividade::class], version = 2, exportSchema = false)
 abstract class GitAgendaDatabase: RoomDatabase() {
     abstract fun repositorioDao() : RepositorioDao
-    abstract fun atividadeDAO(): AtividadeDAO
+    abstract fun atividadeDao(): AtividadeDao
 
     companion object{
         @Volatile
