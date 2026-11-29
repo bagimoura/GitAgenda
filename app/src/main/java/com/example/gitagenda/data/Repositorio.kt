@@ -8,7 +8,6 @@ import java.io.Serializable
 data class Repositorio(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
-
     val nomeRepositorio: String,
     val urlGithub: String,
     val ultimoCommitFeito: String,
