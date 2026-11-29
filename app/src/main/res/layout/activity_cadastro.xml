@@ -42,24 +42,30 @@
         android:inputType="date"
         android:maxLines="1"
         android:textColor="?attr/colorOnSurface"
-        app:layout_constraintBottom_toTopOf="@+id/edtCadastroCategoria"
+        app:layout_constraintBottom_toTopOf="@+id/tilCadastroCategoria"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/edtCadastroTitulo" />
 
-    <EditText
-        android:id="@+id/edtCadastroCategoria"
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilCadastroCategoria"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:hint="@string/hint_categoria_atividade"
-        android:inputType="textCapCharacters"
-        android:maxLines="1"
-        android:textColor="?attr/colorOnSurface"
         app:layout_constraintBottom_toTopOf="@+id/tilCadastroRepositorio"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/edtCadastroData" />
+        app:layout_constraintTop_toBottomOf="@+id/edtCadastroData">
+
+        <AutoCompleteTextView
+            android:id="@+id/actvCadastroCategoria"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="none"
+            android:textColor="?attr/colorOnSurface" />
+    </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilCadastroRepositorio"
@@ -71,7 +77,7 @@
         app:layout_constraintBottom_toTopOf="@+id/edtCadastroDescricao"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/edtCadastroCategoria">
+        app:layout_constraintTop_toBottomOf="@+id/tilCadastroCategoria">
 
         <AutoCompleteTextView
             android:id="@+id/actvCadastroRepositorio"
