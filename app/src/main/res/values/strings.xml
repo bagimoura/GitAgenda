@@ -13,4 +13,7 @@
     <string name="titulo_editar_atividade">Editar atividade</string>
     <string name="msg_atividade_salva">Atividade salva</string>
     <string name="msg_preencher_campos">Preencha os campos</string>
+    <string name="msg_carregando_readme">Carregando Read.me</string>
+    <string name="msg_sem_readme">Nenhum Read.me disponivel para esse repositorio</string>
+    <string name="erro_limite_api_github">Limite da API do GitHub atingido, caso nao tenha um token informe-o ou tente mais tarde</string>
 </resources>
