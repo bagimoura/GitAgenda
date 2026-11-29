@@ -1,4 +1,138 @@
 package com.example.gitagenda.ui
 
-class CadastroActivity {
+import android.os.Bundle
+import android.widget.ArrayAdapter
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.example.gitagenda.R
+import com.example.gitagenda.data.Atividade
+import com.example.gitagenda.data.GitAgendaDatabase
+import com.example.gitagenda.data.Repositorio
+import com.example.gitagenda.databinding.ActivityCadastroBinding
+import com.example.gitagenda.model.Categoria
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import android.view.View
+import android.widget.AdapterView
+
+class CadastroActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityCadastroBinding
+    private var atividadeEdicao: Atividade? = null
+    private var listaRepositorios: List<Repositorio> = emptyList()
+    private var repositorioIdSelecionado: Int? = null
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityCadastroBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        loadData()
+        setupViews()
+        setupListeners()
+    }
+    private fun loadData() {
+        atividadeEdicao = intent.getSerializableExtra("atividade_editar") as? Atividade
+        repositorioIdSelecionado = atividadeEdicao?.repositorioId
+
+        val repoDao = GitAgendaDatabase.getInstance(this).repositorioDao()
+        lifecycleScope.launch(Dispatchers.IO) {
+            listaRepositorios = repoDao.listarTodos()
+
+            withContext(Dispatchers.Main) {
+                configurarDropdownRepositorios()
+            }
+        }
+    }
+    private fun configurarDropdownRepositorios() {
+        val opcoes = mutableListOf(getString(R.string.opcao_sem_repositorio))
+        opcoes.addAll(listaRepositorios.map { it.nomeRepositorio })
+
+        val adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_dropdown_item_1line,
+            opcoes
+        )
+        binding.actvCadastroRepositorio.setAdapter(adapter)
+
+        val repoAtual = listaRepositorios.find { it.id == repositorioIdSelecionado }
+        if (repoAtual != null) {
+            binding.actvCadastroRepositorio.setText(repoAtual.nomeRepositorio, false)
+        } else {
+            binding.actvCadastroRepositorio.setText(getString(R.string.opcao_sem_repositorio), false)
+        }
+    }
+    private fun setupViews() {
+        val atividade = atividadeEdicao
+        if (atividade != null) {
+            binding.txtTituloCadastro.text = getString(R.string.titulo_editar_atividade)
+            binding.edtCadastroTitulo.setText(atividade.titulo)
+            binding.edtCadastroData.setText(atividade.data)
+            binding.edtCadastroCategoria.setText(atividade.categoria.name)
+            binding.edtCadastroDescricao.setText(atividade.descricao)
+        }
+    }
+    private fun setupListeners() {
+        binding.actvCadastroRepositorio.setOnItemClickListener(object : AdapterView.OnItemClickListener {
+            override fun onItemClick(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                repositorioIdSelecionado = if (position == 0) {
+                    null
+                } else {
+                    listaRepositorios[position - 1].id
+                }
+            }
+        })
+
+        binding.btnSalvarAtividade.setOnClickListener(object : View.OnClickListener {
+            override fun onClick(v: View?) {
+                salvarAtividade()
+            }
+        })
+    }
+    private fun salvarAtividade() {
+        val titulo = binding.edtCadastroTitulo.text.toString().trim()
+        val data = binding.edtCadastroData.text.toString().trim()
+        val categoriaTexto = binding.edtCadastroCategoria.text.toString().trim().uppercase()
+        val descricao = binding.edtCadastroDescricao.text.toString().trim()
+
+        if (titulo.isEmpty() || data.isEmpty()) {
+            Toast.makeText(this, R.string.msg_preencher_campos, Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val categoriaSelecionada = try {
+            Categoria.valueOf(categoriaTexto)
+        } catch (e: Exception) {
+            Categoria.PESSOAL
+        }
+
+        val dao = GitAgendaDatabase.getInstance(this).atividadeDao()
+        lifecycleScope.launch(Dispatchers.IO) {
+            val existente = atividadeEdicao
+            if (existente == null) {
+                val novaAtividade = Atividade(
+                    titulo = titulo,
+                    descricao = descricao,
+                    data = data,
+                    categoria = categoriaSelecionada,
+                    repositorioId = repositorioIdSelecionado
+                )
+                dao.inserir(novaAtividade)
+            } else {
+                val atividadeAtualizada = existente.copy(
+                    titulo = titulo,
+                    descricao = descricao,
+                    data = data,
+                    categoria = categoriaSelecionada,
+                    repositorioId = repositorioIdSelecionado
+                )
+                dao.atualizar(atividadeAtualizada)
+            }
+
+            withContext(Dispatchers.Main) {
+                Toast.makeText(this@CadastroActivity, R.string.msg_atividade_salva, Toast.LENGTH_SHORT).show()
+                finish()
+            }
+        }
+    }
 }
