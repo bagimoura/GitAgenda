@@ -34,4 +34,6 @@
     <string name="hint_token_github">Token de acesso pessoal (opcional)</string>
     <string name="btn_voltar">Voltar</string>
     <string name="btn_sincronizar">Sincronizar</string>
+    <string name="btn_editar">Editar</string>
+    <string name="btn_abrir_git">Abrir o repositorio no Github</string>
 </resources>
