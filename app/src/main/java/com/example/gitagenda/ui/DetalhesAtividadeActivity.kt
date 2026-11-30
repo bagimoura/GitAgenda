@@ -19,6 +19,7 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.gitagenda.util.isoParaBr
 
 
 class DetalhesAtividadeActivity : AppCompatActivity() {
@@ -98,7 +99,7 @@ class DetalhesAtividadeActivity : AppCompatActivity() {
     }
     private fun setupViews() {
         binding.txtDetalheTitulo.text = atividade.titulo
-        binding.txtDetalheData.text = atividade.data
+        binding.txtDetalheData.text = atividade.data.isoParaBr()
         binding.txtDetalheAnotacoes.text = atividade.descricao
         binding.imgDetalheCategoria.setImageResource(atividade.categoria.img)
     }
