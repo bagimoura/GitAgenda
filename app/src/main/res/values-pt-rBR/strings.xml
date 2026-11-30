@@ -8,7 +8,7 @@
     <string name="btn_excluir">Excluir</string>
     <string name="msg_confirmar_exclusao">Tem certeza que deseja excluir?</string>
     <string name="msg_excluido_sucesso">Excluido com sucesso</string>
-    <string name="lista_vazia">A lista de atividades está vazia. Toque em + para adicionar</string>
+    <string name="lista_vazia">A lista de atividades está vazia.\nToque em + para adicionar</string>
     <string name="opcao_sem_repositorio">Nenhum repositorio</string>
     <string name="titulo_editar_atividade">Editar atividade</string>
     <string name="msg_atividade_salva">Atividade salva</string>
