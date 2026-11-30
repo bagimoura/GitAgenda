@@ -5,6 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.gitagenda.data.Atividade
 import com.example.gitagenda.databinding.ItemAtividadeBinding
+import com.example.gitagenda.util.isoParaBr
 
 class AtividadeAdapter(
     private var atividades: List<Atividade>,
@@ -28,7 +29,7 @@ class AtividadeAdapter(
         fun bind(atividade: Atividade) {
             binding.imgAtividade.setImageResource(atividade.categoria.img)
             binding.txtAtividadeTitulo.text = atividade.titulo
-            binding.txtDataAtividade.text = atividade.data
+            binding.txtDataAtividade.text = atividade.data.isoParaBr()
             binding.root.setOnClickListener { onClick(atividade) }
         }
     }

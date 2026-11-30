@@ -15,6 +15,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.gitagenda.data.GitAgendaDatabase
 import com.example.gitagenda.data.GitHubService
+import com.example.gitagenda.util.isoParaBr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -52,7 +53,7 @@ class DetalhesRepositorioActivity : AppCompatActivity() {
     }
     private fun setupViews() {
         binding.txtTituloRepositorio.text = atividade.titulo
-        binding.txtData.text = atividade.data
+        binding.txtData.text = atividade.data.isoParaBr()
         binding.txtNomeRepositorio.text = repositorio.nomeRepositorio
         if (repositorio.readMe.isNullOrBlank()) {
             binding.txtReadMe.text = getString(R.string.msg_carregando_readme)
