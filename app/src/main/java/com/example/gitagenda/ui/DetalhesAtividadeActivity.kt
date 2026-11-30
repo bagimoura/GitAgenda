@@ -16,6 +16,9 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 import android.content.DialogInterface
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
 
 class DetalhesAtividadeActivity : AppCompatActivity() {
@@ -26,8 +29,21 @@ class DetalhesAtividadeActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         binding = ActivityDetalhesAtividadeBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        val raiz = binding.root
+        val pl = raiz.paddingLeft
+        val pt = raiz.paddingTop
+        val pr = raiz.paddingRight
+        val pb = raiz.paddingBottom
+
+        ViewCompat.setOnApplyWindowInsetsListener(raiz) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(pl + bars.left, pt + bars.top, pr + bars.right, pb + bars.bottom)
+            insets
+        }
 
         loadData()
         setupViews()
