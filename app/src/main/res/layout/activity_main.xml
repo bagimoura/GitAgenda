@@ -64,23 +64,38 @@
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/listaTarefas"
-        android:layout_width="409dp"
-        android:layout_height="319dp"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:layout_marginStart="1dp"
         android:layout_marginEnd="1dp"
+        android:layout_marginBottom="32dp"
+        android:textAlignment="center"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/calendarView"
-        app:layout_constraintVertical_bias="1.0" />
+        app:layout_constraintVertical_bias="0.0" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/buttonSincronizarGithub"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:clickable="true"
+        android:contentDescription="@string/sincronizar_github"
+        app:fabSize="mini"
+        app:layout_constraintBottom_toTopOf="@+id/buttonAdicionar"
+        app:layout_constraintEnd_toEndOf="@+id/buttonAdicionar"
+        app:layout_constraintStart_toStartOf="@+id/buttonAdicionar"
+        app:srcCompat="@drawable/github" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/buttonAdicionar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginBottom="32dp"
         android:clickable="true"
         android:contentDescription="@string/adicionar_atividade"
         app:layout_constraintBottom_toBottomOf="parent"

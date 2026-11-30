@@ -5,7 +5,7 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.Room
 
-@Database(entities = [Repositorio::class, Atividade::class], version = 2, exportSchema = false)
+@Database(entities = [Repositorio::class, Atividade::class], version = 7, exportSchema = false)
 abstract class GitAgendaDatabase: RoomDatabase() {
     abstract fun repositorioDao() : RepositorioDao
     abstract fun atividadeDao(): AtividadeDao
@@ -20,7 +20,9 @@ abstract class GitAgendaDatabase: RoomDatabase() {
                     context.applicationContext,
                     GitAgendaDatabase::class.java,
                     "git_agenda_database"
-                ).build()
+                )
+                    .fallbackToDestructiveMigration()
+                    .build()
 
                 INSTANCE = instance
                 instance

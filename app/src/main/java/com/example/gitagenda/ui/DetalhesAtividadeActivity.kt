@@ -49,6 +49,10 @@ class DetalhesAtividadeActivity : AppCompatActivity() {
         setupViews()
         setupListeners()
     }
+    override fun onResume(){
+        super.onResume()
+        atualizarDadosDoBanco()
+    }
     private fun loadData(){
         atividade = intent.getSerializableExtra("atividade") as Atividade
         if(atividade.repositorioId != null){
@@ -66,6 +70,32 @@ class DetalhesAtividadeActivity : AppCompatActivity() {
             }
         }
     }
+    private fun atualizarDadosDoBanco() {
+        val db = GitAgendaDatabase.getInstance(this)
+        lifecycleScope.launch(Dispatchers.IO) {
+            val atividadeAtualizada = db.atividadeDao().buscarPorId(atividade.id)
+            if (atividadeAtualizada != null) {
+                atividade = atividadeAtualizada
+            }
+
+            var repoEncontrado: Repositorio? = null
+            val repoId = atividade.repositorioId
+            if (repoId != null) {
+                repoEncontrado = db.repositorioDao().buscarPorId(repoId)
+            }
+
+            withContext(Dispatchers.Main) {
+                setupViews()
+                repositorio = repoEncontrado
+                if (repoEncontrado != null) {
+                    binding.txtLinkRepositorio.visibility = View.VISIBLE
+                    binding.txtLinkRepositorio.text = repoEncontrado.nomeRepositorio
+                } else {
+                    binding.txtLinkRepositorio.visibility = View.GONE
+                }
+            }
+        }
+    }
     private fun setupViews() {
         binding.txtDetalheTitulo.text = atividade.titulo
         binding.txtDetalheData.text = atividade.data
@@ -76,13 +106,14 @@ class DetalhesAtividadeActivity : AppCompatActivity() {
         binding.txtLinkRepositorio.setOnClickListener {
             repositorio?.let { repo ->
                 val intent = Intent(this, DetalhesRepositorioActivity::class.java)
-                intent.putExtra("EXTRA_REPOSITORIO", repo)
+                intent.putExtra("repositorio", repo)
+                intent.putExtra("atividade", atividade)
                 startActivity(intent)
             }
         }
         binding.btnEditarAtividade.setOnClickListener {
             val intent = Intent(this, CadastroActivity::class.java)
-            intent.putExtra("EXTRA_ATIVIDADE_EDITAR", atividade)
+            intent.putExtra("atividade_editar", atividade)
             startActivity(intent)
             finish()
         }
@@ -99,7 +130,6 @@ class DetalhesAtividadeActivity : AppCompatActivity() {
                 .show()
         }
     }
-
     private fun excluirAtividade() {
         val dao = GitAgendaDatabase.getInstance(this).atividadeDao()
         lifecycleScope.launch(Dispatchers.IO) {
