@@ -30,6 +30,8 @@ object GitHubService {
 
                 for (i in 0 until jsonArray.length()) {
                     val obj = jsonArray.getJSONObject(i)
+                    val ownerObj = obj.getJSONObject("owner")
+                    val dono = ownerObj.getString("login")
                     val name = obj.getString("name")
                     val htmlUrl = obj.getString("html_url")
 
@@ -37,7 +39,8 @@ object GitHubService {
                         Repositorio(
                             nomeRepositorio = name,
                             urlGithub = htmlUrl,
-                            readMe = null
+                            readMe = null,
+                            dono = dono
                         )
                     )
                 }
@@ -50,14 +53,16 @@ object GitHubService {
 
         return lista
     }
-    fun buscarReadMe(nomeRepositorio: String, token: String? = null): String? {
-        val url = URL("https://api.github.com/repos/${nomeRepositorio.trim()}/readme")
+    fun buscarReadMe(dono: String, nomeRepositorio: String, token: String? = null): String? {
+        val donoT = dono.trim()
+        val nomeRepositorioT = nomeRepositorio.trim()
+        val url = URL("https://api.github.com/repos/${donoT}/${nomeRepositorioT}/readme")
         val conexao = url.openConnection() as HttpURLConnection
 
         try {
             conexao.requestMethod = "GET"
             conexao.setRequestProperty("Accept", "application/vnd.github.raw+json")
-            conexao.setRequestProperty("User-Agent", "GitAgenda-Android")
+            conexao.setRequestProperty("User-Agent", "GitAgenda-App")
 
             if (!token.isNullOrBlank()) {
                 conexao.setRequestProperty("Authorization", "Bearer ${token.trim()}")

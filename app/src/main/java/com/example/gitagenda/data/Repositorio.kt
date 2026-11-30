@@ -8,6 +8,7 @@ import java.io.Serializable
 data class Repositorio(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
+    val dono: String,
     val nomeRepositorio: String,
     val urlGithub: String,
     val readMe: String? = null,

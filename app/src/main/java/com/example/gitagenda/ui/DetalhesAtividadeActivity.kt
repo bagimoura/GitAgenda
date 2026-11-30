@@ -90,8 +90,8 @@ class DetalhesAtividadeActivity : AppCompatActivity() {
         binding.txtLinkRepositorio.setOnClickListener {
             repositorio?.let { repo ->
                 val intent = Intent(this, DetalhesRepositorioActivity::class.java)
-                intent.putExtra("repositorio,", repo)
-                intent.putExtra("atividade,", atividade)
+                intent.putExtra("repositorio", repo)
+                intent.putExtra("atividade", atividade)
                 startActivity(intent)
             }
         }

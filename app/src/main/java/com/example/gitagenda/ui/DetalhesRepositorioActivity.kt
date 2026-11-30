@@ -52,10 +52,10 @@ class DetalhesRepositorioActivity : AppCompatActivity() {
 
         lifecycleScope.launch(Dispatchers.IO) {
             try {
-                val conteudo = GitHubService.buscarReadMe(repositorio.nomeRepositorio, tokenSalvo)
+                val conteudo = GitHubService.buscarReadMe(repositorio.dono,repositorio.nomeRepositorio, tokenSalvo)
 
                 if (conteudo != null) {
-                    val textoFinal = if (conteudo.isBlank()) {
+                    val textoFinal = if (conteudo.isNullOrBlank()) {
                         getString(R.string.msg_sem_readme)
                     } else {
                         conteudo
