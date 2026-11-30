@@ -34,7 +34,9 @@ class MainActivity : AppCompatActivity() {
         }
 
         adapter = AtividadeAdapter(emptyList()) { atividade ->
-            //abrir tela de detalhes
+            val intent = Intent(this, DetalhesAtividadeActivity::class.java)
+            intent.putExtra("atividade", atividade)
+            startActivity(intent)
         }
         binding.listaTarefas.layoutManager = LinearLayoutManager(this)
         binding.listaTarefas.adapter = adapter
