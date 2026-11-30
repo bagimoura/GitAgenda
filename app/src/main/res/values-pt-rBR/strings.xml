@@ -40,4 +40,6 @@
     <string name="lista_vazia_dia">Nenhuma atividade neste dia. Toque em + para adicionar.</string>
     <string name="btn_editar">Editar</string>
     <string name="btn_abrir_git">Abrir o repositorio no Github</string>
+    <string name="btn_selecionar_imagem">Selecionar imagem</string>
+    <string name="desc_imagem_atividade">Imagem da atividade</string>
 </resources>

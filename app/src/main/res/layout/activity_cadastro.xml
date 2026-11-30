@@ -2,6 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:paddingStart="20dp"
@@ -20,99 +21,132 @@
         android:textColor="?attr/colorOnSurface"
         android:textSize="22sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/edtCadastroTitulo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <EditText
-        android:id="@+id/edtCadastroTitulo"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:hint="@string/hint_titulo_atividade"
-        android:inputType="textCapSentences"
-        android:maxLines="1"
-        android:textColor="?attr/colorOnSurface"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/txtTituloCadastro" />
-
-    <EditText
-        android:id="@+id/edtCadastroData"
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/layoutCadastroTitulo"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:clickable="true"
-        android:cursorVisible="false"
-        android:focusable="false"
-        android:hint="@string/hint_data_atividade"
-        android:inputType="none"
-        android:maxLines="1"
-        android:textColor="?attr/colorOnSurface"
-        app:layout_constraintBottom_toTopOf="@+id/tilCadastroCategoria"
+        android:hint="@string/hint_titulo_atividade"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/edtCadastroTitulo" />
+        app:layout_constraintTop_toBottomOf="@+id/txtTituloCadastro">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edtCadastroTitulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textCapSentences"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/tilCadastroCategoria"
-        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+        android:id="@+id/layoutCadastroData"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:hint="@string/hint_categoria_atividade"
-        app:layout_constraintBottom_toTopOf="@+id/tilCadastroRepositorio"
+        android:layout_marginTop="12dp"
+        android:hint="@string/hint_data_atividade"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/edtCadastroData">
+        app:layout_constraintTop_toBottomOf="@+id/layoutCadastroTitulo">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edtCadastroData"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="date"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/layoutCadastroCategoria"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:hint="@string/hint_categoria_atividade"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/layoutCadastroData">
 
         <AutoCompleteTextView
             android:id="@+id/actvCadastroCategoria"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="none"
-            android:textColor="?attr/colorOnSurface" />
+            android:inputType="none" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/tilCadastroRepositorio"
-        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+        android:id="@+id/layoutCadastroRepositorio"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="12dp"
         android:hint="@string/hint_repositorio_atividade"
-        app:layout_constraintBottom_toTopOf="@+id/edtCadastroDescricao"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tilCadastroCategoria">
+        app:layout_constraintTop_toBottomOf="@+id/layoutCadastroCategoria">
 
         <AutoCompleteTextView
             android:id="@+id/actvCadastroRepositorio"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="none"
-            android:textColor="?attr/colorOnSurface" />
+            android:inputType="none" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <EditText
-        android:id="@+id/edtCadastroDescricao"
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/layoutCadastroDescricao"
         android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp"
-        android:gravity="top"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
         android:hint="@string/hint_descricao_atividade"
-        android:inputType="textMultiLine|textCapSentences"
-        android:textColor="?attr/colorOnSurface"
-        app:layout_constraintBottom_toTopOf="@+id/btnSalvarAtividade"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tilCadastroRepositorio" />
+        app:layout_constraintTop_toBottomOf="@+id/layoutCadastroRepositorio">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edtCadastroDescricao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top|start"
+            android:inputType="textMultiLine|textCapSentences"
+            android:minLines="3" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <ImageView
+        android:id="@+id/imgPreviewAtividade"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_marginTop="16dp"
+        android:contentDescription="@string/desc_imagem_atividade"
+        android:paddingStart="20dp"
+        android:paddingLeft="20dp"
+        android:paddingTop="70dp"
+        android:paddingEnd="20dp"
+        android:paddingRight="20dp"
+        android:paddingBottom="70dp"
+        android:scaleType="centerCrop"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/layoutCadastroDescricao"
+        tools:srcCompat="@drawable/ic_launcher_foreground" />
+
+    <Button
+        android:id="@+id/btnSelecionarImagem"
+        style="?attr/materialButtonOutlinedStyle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:text="@string/btn_selecionar_imagem"
+        app:layout_constraintBottom_toBottomOf="@+id/imgPreviewAtividade"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/imgPreviewAtividade"
+        app:layout_constraintTop_toTopOf="@+id/imgPreviewAtividade" />
 
     <Button
         android:id="@+id/btnSalvarAtividade"
-        style="?attr/materialButtonOutlinedStyle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="@string/btn_salvar"

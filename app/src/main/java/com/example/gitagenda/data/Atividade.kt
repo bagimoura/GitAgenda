@@ -15,6 +15,5 @@ data class Atividade(
     val data: String, // "2026-11-28" (ISO) ordena e filtra por período
     val categoria: Categoria = Categoria.PESSOAL, //pega a categoria a qual aquela atividade pertence
     val repositorioId: Int? = null,   //vínculo com a tabela repositorio
-    val sprintId: Int? = null,        //vínculo com a sprint
-    val concluida: Boolean = false
+    val imagemUri: String? = null
 ): Serializable

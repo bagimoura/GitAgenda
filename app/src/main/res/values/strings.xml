@@ -34,6 +34,12 @@
     <string name="hint_token_github">Personal access token (optional)</string>
     <string name="btn_voltar">Back</string>
     <string name="btn_sincronizar">Sync</string>
+    <string name="anterior">Previous</string>
+    <string name="proximo">Next</string>
+    <string name="atividades_do_dia">tasks for %1$s</string>
+    <string name="lista_vazia_dia">No tasks on this day. Tap + to add.</string>
     <string name="btn_editar">Edit</string>
     <string name="btn_abrir_git">Open repository on GitHub</string>
+    <string name="btn_selecionar_imagem">Select image</string>
+    <string name="desc_imagem_atividade">Activity image</string>
 </resources>

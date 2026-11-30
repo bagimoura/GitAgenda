@@ -2,6 +2,7 @@ package com.example.gitagenda.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.net.toUri
 import androidx.recyclerview.widget.RecyclerView
 import com.example.gitagenda.data.Atividade
 import com.example.gitagenda.databinding.ItemAtividadeBinding
@@ -27,7 +28,16 @@ class AtividadeAdapter(
 
     inner class ViewHolder(val binding: ItemAtividadeBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(atividade: Atividade) {
-            binding.imgAtividade.setImageResource(atividade.categoria.img)
+            val uriTexto = atividade.imagemUri
+            if (!uriTexto.isNullOrBlank()) {
+                try {
+                    binding.imgAtividade.setImageURI(uriTexto.toUri())
+                } catch (e: Exception) {
+                    binding.imgAtividade.setImageResource(atividade.categoria.img)
+                }
+            } else {
+                binding.imgAtividade.setImageResource(atividade.categoria.img)
+            }
             binding.txtAtividadeTitulo.text = atividade.titulo
             binding.txtDataAtividade.text = atividade.data.isoParaBr()
             binding.root.setOnClickListener { onClick(atividade) }

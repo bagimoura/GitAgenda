@@ -1,11 +1,14 @@
 package com.example.gitagenda.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
 import com.example.gitagenda.R
 import com.example.gitagenda.data.Atividade
@@ -27,6 +30,19 @@ class CadastroActivity : AppCompatActivity() {
     private var repositorioIdSelecionado: Int? = null
     private var categoriaSelecionada: Categoria = Categoria.PESSOAL
     private var dataSelecionada: Calendar = hoje() //a data é um dia selecionado no calendario
+    private var imagemUriSelecionada: String? = null
+    private val selecionarImagemLauncher = registerForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            contentResolver.takePersistableUriPermission(
+                uri,
+                Intent.FLAG_GRANT_READ_URI_PERMISSION
+            )
+            imagemUriSelecionada = uri.toString()
+            binding.imgPreviewAtividade.setImageURI(uri)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,6 +62,7 @@ class CadastroActivity : AppCompatActivity() {
         atividadeEdicao = intent.getSerializableExtra("atividade_editar") as? Atividade
         repositorioIdSelecionado = atividadeEdicao?.repositorioId
         categoriaSelecionada = atividadeEdicao?.categoria ?: Categoria.PESSOAL
+        imagemUriSelecionada = atividadeEdicao?.imagemUri
         dataSelecionada = calendarDeIso(atividadeEdicao?.data) ?: calendarDeIso(intent.getStringExtra("EXTRA_DATA")) ?: hoje()
 
         val repoDao = GitAgendaDatabase.getInstance(this).repositorioDao()
@@ -97,16 +114,22 @@ class CadastroActivity : AppCompatActivity() {
             binding.edtCadastroTitulo.setText(atividade.titulo)
             binding.edtCadastroDescricao.setText(atividade.descricao)
         }
+        val uriSalva = imagemUriSelecionada
+        if (!uriSalva.isNullOrBlank()) {
+            binding.imgPreviewAtividade.setImageURI(uriSalva.toUri())
+        } else {
+            binding.imgPreviewAtividade.setImageResource(categoriaSelecionada.img)
+        }
     }
 
     private fun setupListeners() {
         binding.edtCadastroData.setOnClickListener { abrirSeletorData() }
-        binding.actvCadastroCategoria.setOnItemClickListener(object : AdapterView.OnItemClickListener {
+        binding.actvCadastroCategoria.onItemClickListener = object : AdapterView.OnItemClickListener {
             override fun onItemClick(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 categoriaSelecionada = Categoria.entries.toTypedArray()[position]
             }
-        })
-        binding.actvCadastroRepositorio.setOnItemClickListener(object : AdapterView.OnItemClickListener {
+        }
+        binding.actvCadastroRepositorio.onItemClickListener = object : AdapterView.OnItemClickListener {
             override fun onItemClick(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 repositorioIdSelecionado = if (position == 0) {
                     null
@@ -114,12 +137,15 @@ class CadastroActivity : AppCompatActivity() {
                     listaRepositorios[position - 1].id
                 }
             }
-        })
+        }
         binding.btnSalvarAtividade.setOnClickListener(object : View.OnClickListener {
             override fun onClick(v: View?) {
                 salvarAtividade()
             }
         })
+        binding.btnSelecionarImagem.setOnClickListener {
+            selecionarImagemLauncher.launch(arrayOf("image/*"))
+        }
     }
 
     private fun abrirSeletorData() {
@@ -152,7 +178,8 @@ class CadastroActivity : AppCompatActivity() {
                     descricao = descricao,
                     data = data,
                     categoria = categoriaSelecionada,
-                    repositorioId = repositorioIdSelecionado
+                    repositorioId = repositorioIdSelecionado,
+                    imagemUri = imagemUriSelecionada
                 )
                 dao.inserir(novaAtividade)
             } else {
@@ -161,7 +188,8 @@ class CadastroActivity : AppCompatActivity() {
                     descricao = descricao,
                     data = data,
                     categoria = categoriaSelecionada,
-                    repositorioId = repositorioIdSelecionado
+                    repositorioId = repositorioIdSelecionado,
+                    imagemUri = imagemUriSelecionada
                 )
                 dao.atualizar(atividadeAtualizada)
             }

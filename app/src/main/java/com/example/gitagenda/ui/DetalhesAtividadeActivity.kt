@@ -17,6 +17,7 @@ import kotlinx.coroutines.launch
 import android.content.DialogInterface
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.gitagenda.util.isoParaBr
@@ -101,7 +102,16 @@ class DetalhesAtividadeActivity : AppCompatActivity() {
         binding.txtDetalheTitulo.text = atividade.titulo
         binding.txtDetalheData.text = atividade.data.isoParaBr()
         binding.txtDetalheAnotacoes.text = atividade.descricao
-        binding.imgDetalheCategoria.setImageResource(atividade.categoria.img)
+        val uriTexto = atividade.imagemUri
+        if (!uriTexto.isNullOrBlank()) {
+            try {
+                binding.imgDetalheCategoria.setImageURI(uriTexto.toUri())
+            } catch (e: Exception) {
+                binding.imgDetalheCategoria.setImageResource(atividade.categoria.img)
+            }
+        } else {
+            binding.imgDetalheCategoria.setImageResource(atividade.categoria.img)
+        }
     }
     private fun setupListeners() {
         binding.txtLinkRepositorio.setOnClickListener {
