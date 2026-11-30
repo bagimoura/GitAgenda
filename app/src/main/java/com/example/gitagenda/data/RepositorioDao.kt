@@ -16,6 +16,8 @@ interface RepositorioDao {
 
     @Query("SELECT * FROM repositorio WHERE id = :id")
     suspend fun buscarPorId(id: Int): Repositorio?
+    @Query("SELECT * FROM repositorio WHERE nomeRepositorio = :nomeRepositorio")
+    suspend fun buscarPorNome(nomeRepositorio: String): Repositorio?
 
     @Update
     suspend fun atualizar(repositorio: Repositorio)

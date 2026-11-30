@@ -16,4 +16,22 @@
     <string name="msg_carregando_readme">Carregando Read.me</string>
     <string name="msg_sem_readme">Nenhum Read.me disponivel para esse repositorio</string>
     <string name="erro_limite_api_github">Limite da API do GitHub atingido, caso nao tenha um token informe-o ou tente mais tarde</string>
+    <string name="erro_usuario_vazio">Usuario esta vazio</string>
+    <string name="msg_sincronizacao_sucesso">Sincronização realizada com sucesso</string>
+    <string name="erro_limite_api">Erro de limite na API do Github</string>
+    <string name="erro_sincronizacao_github">Erro na sincronizacao com o github</string>
+    <string name="titulo_nova_atividade">Nova Atividade</string>
+    <string name="hint_titulo_atividade">Título da atividade</string>
+    <string name="hint_data_atividade">Data (dd/MM/aaaa)</string>
+    <string name="hint_categoria_atividade">Categoria</string>
+    <string name="hint_repositorio_atividade">Repositório (opcional)</string>
+    <string name="hint_descricao_atividade">Descrição</string>
+    <string name="btn_salvar">Salvar</string>
+    <string name="sincronizar_github">Sincronizar GitHub</string>
+    <string name="titulo_tela_github">Integração com GitHub</string>
+    <string name="descricao_tela_github">Informe seu usuário do GitHub para importar repositórios e commits. O token é opcional e aumenta o limite de requisições da API.</string>
+    <string name="hint_usuario_github">Usuário do GitHub</string>
+    <string name="hint_token_github">Token de acesso pessoal (opcional)</string>
+    <string name="btn_voltar">Voltar</string>
+    <string name="btn_sincronizar">Sincronizar</string>
 </resources>
