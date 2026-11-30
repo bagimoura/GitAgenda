@@ -68,10 +68,10 @@ class MainActivity : AppCompatActivity() {
         binding.gradeCalendario.layoutManager = GridLayoutManager(this, 7)
         binding.gradeCalendario.adapter = diaAdapter
 
-        configurarListeners()
+        setupListeners()
     }
 
-    private fun configurarListeners() {
+    private fun setupListeners() {
         binding.modoSelect.setOnCheckedStateChangeListener { _, ids ->
             modo = when (ids.firstOrNull()) {
                 R.id.chipSemana -> ModoCalendario.SEMANA
