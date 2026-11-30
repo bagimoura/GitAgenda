@@ -46,7 +46,7 @@ fun criarData(ano: Int, mes: Int, dia: Int): Calendar? {
     }
 }
 
-//devolve null se for nulo, mal formatado ou inexistente
+//devolve null se for inexistente
 fun calendarDeIso(texto: String?): Calendar? {
     val partes = texto?.split("-") ?: return null
     if (partes.size != 3) return null
