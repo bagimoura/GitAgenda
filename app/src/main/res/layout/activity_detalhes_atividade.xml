@@ -45,10 +45,11 @@
         app:layout_constraintStart_toEndOf="@+id/imgDetalheCategoria"
         app:layout_constraintTop_toBottomOf="@+id/txtDetalheTitulo" />
 
+
     <TextView
         android:id="@+id/txtLinkRepositorio"
-        android:layout_width="366dp"
-        android:layout_height="62dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:background="?attr/selectableItemBackground"
         android:clickable="true"
@@ -62,19 +63,6 @@
         app:layout_constraintTop_toBottomOf="@+id/imgDetalheCategoria"
         tools:text="TextView"
         tools:visibility="invisible" />
-
-    <TextView
-        android:id="@+id/txtDetalheAnotacoes"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp"
-        android:textColor="?attr/colorOnSurface"
-        android:textSize="16sp"
-        app:layout_constraintBottom_toTopOf="@+id/btnEditarAtividade"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/txtLinkRepositorio" />
 
     <Button
         android:id="@+id/btnEditarAtividade"
