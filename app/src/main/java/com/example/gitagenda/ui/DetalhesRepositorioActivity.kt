@@ -16,6 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.gitagenda.data.GitAgendaDatabase
 import com.example.gitagenda.data.GitHubService
 import com.example.gitagenda.util.isoParaBr
+import io.noties.markwon.Markwon
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -24,6 +25,7 @@ class DetalhesRepositorioActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDetalhesRepositorioBinding
     private lateinit var repositorio: Repositorio
     private lateinit var atividade: Atividade
+    private lateinit var markwon: Markwon // esse markwon aq serve pra fazer a formatacao do ream.me q nao tava funcionando antes
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,6 +45,7 @@ class DetalhesRepositorioActivity : AppCompatActivity() {
             insets
         }
 
+        markwon = Markwon.create(this)
         loadData()
         setupViews()
         setupListeners()
@@ -55,11 +58,13 @@ class DetalhesRepositorioActivity : AppCompatActivity() {
         binding.txtTituloRepositorio.text = atividade.titulo
         binding.txtData.text = atividade.data.isoParaBr()
         binding.txtNomeRepositorio.text = repositorio.nomeRepositorio
-        if (repositorio.readMe.isNullOrBlank()) {
+        val semReadmeMsg = getString(R.string.msg_sem_readme)
+        val textoAtual = repositorio.readMe
+        if (textoAtual.isNullOrBlank() || textoAtual == semReadmeMsg) {
             binding.txtReadMe.text = getString(R.string.msg_carregando_readme)
             carregarReadMeDoGithub()
         } else {
-            binding.txtReadMe.text = repositorio.readMe
+            markwon.setMarkdown(binding.txtReadMe, textoAtual)
         }
     }
     private fun carregarReadMeDoGithub() {
@@ -71,17 +76,15 @@ class DetalhesRepositorioActivity : AppCompatActivity() {
             try {
                 val conteudo = GitHubService.buscarReadMe(repositorio.dono,repositorio.nomeRepositorio, tokenSalvo)
 
-                if (conteudo != null) {
-                    val textoFinal = if (conteudo.isNullOrBlank()) {
-                        getString(R.string.msg_sem_readme)
+                withContext(Dispatchers.Main) {
+                    if (!conteudo.isNullOrBlank()) {
+                        repositorio = repositorio.copy(readMe = conteudo)
+                        markwon.setMarkdown(binding.txtReadMe, conteudo)
+                        launch(Dispatchers.IO) {
+                            repoDao.atualizar(repositorio)
+                        }
                     } else {
-                        conteudo
-                    }
-                    repositorio = repositorio.copy(readMe = textoFinal)
-                    repoDao.atualizar(repositorio)
-
-                    withContext(Dispatchers.Main) {
-                        binding.txtReadMe.text = repositorio.readMe
+                        binding.txtReadMe.text = getString(R.string.msg_sem_readme)
                     }
                 }
             } catch (e: GitHubService.RateLimitException) {

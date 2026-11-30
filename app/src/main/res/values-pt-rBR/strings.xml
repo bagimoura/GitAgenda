@@ -38,4 +38,6 @@
     <string name="proximo">Próximo</string>
     <string name="atividades_do_dia">Atividades de %1$s</string>
     <string name="lista_vazia_dia">Nenhuma atividade neste dia. Toque em + para adicionar.</string>
+    <string name="btn_editar">Editar</string>
+    <string name="btn_abrir_git">Abrir o repositorio no Github</string>
 </resources>
