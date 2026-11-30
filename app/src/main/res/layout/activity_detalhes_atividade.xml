@@ -31,8 +31,7 @@
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/imgDetalheCategoria"
-        app:layout_constraintTop_toTopOf="@+id/imgDetalheCategoria"
-        tools:text="TextView" />
+        app:layout_constraintTop_toTopOf="@+id/imgDetalheCategoria" />
 
     <TextView
         android:id="@+id/txtDetalheData"
@@ -44,8 +43,7 @@
         android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/imgDetalheCategoria"
-        app:layout_constraintTop_toBottomOf="@+id/txtDetalheTitulo"
-        tools:text="TextView" />
+        app:layout_constraintTop_toBottomOf="@+id/txtDetalheTitulo" />
 
     <TextView
         android:id="@+id/txtLinkRepositorio"
@@ -76,8 +74,7 @@
         app:layout_constraintBottom_toTopOf="@+id/btnEditarAtividade"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/txtLinkRepositorio"
-        tools:text="TextView" />
+        app:layout_constraintTop_toBottomOf="@+id/txtLinkRepositorio" />
 
     <Button
         android:id="@+id/btnEditarAtividade"
@@ -85,7 +82,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginEnd="8dp"
-        android:text="Button"
+        android:text="@string/btn_editar"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/btnExcluirAtividade"
         app:layout_constraintStart_toStartOf="parent" />
@@ -96,7 +93,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
-        android:text="Button"
+        android:text="@string/btn_excluir"
         android:textColor="?attr/colorError"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
