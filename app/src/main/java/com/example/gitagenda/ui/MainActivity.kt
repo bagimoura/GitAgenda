@@ -1,5 +1,6 @@
 package com.example.gitagenda.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.activity.enableEdgeToEdge
@@ -11,7 +12,9 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.gitagenda.databinding.ActivityMainBinding
 import com.example.gitagenda.adapter.AtividadeAdapter
 import com.example.gitagenda.data.GitAgendaDatabase
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -35,8 +38,20 @@ class MainActivity : AppCompatActivity() {
         }
         binding.listaTarefas.layoutManager = LinearLayoutManager(this)
         binding.listaTarefas.adapter = adapter
-    }
 
+        setupListeners()
+    }
+    private fun setupListeners() {
+        binding.buttonSincronizarGithub.setOnClickListener {
+            val intent = Intent(this, SincronizarGithubActivity::class.java)
+            startActivity(intent)
+        }
+
+        binding.buttonAdicionar.setOnClickListener {
+            val intent = Intent(this, CadastroActivity::class.java)
+            startActivity(intent)
+        }
+    }
     private fun carregarAtividades() {
         //busca no banco
         val banco = GitAgendaDatabase.getInstance(this)
@@ -51,8 +66,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun atualizarEstadoVazio(vazia: Boolean) {
-        //mensagem de vazio
-        //deixa invisível/visível
         binding.textoListaVazia.visibility = if (vazia) View.VISIBLE else View.GONE
         binding.listaTarefas.visibility = if (vazia) View.GONE else View.VISIBLE
     }
